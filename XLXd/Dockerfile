@@ -12,7 +12,7 @@ ENV XLXD_DIR=/xlxd XLXD_INST_DIR=/src/xlxd XLXD_WEB_DIR=/var/www/xlxd
 ENV XLXCONFIG=/var/www/xlxd/pgs/config.inc.php
 ARG TARGETARCH
 ## LX3JL/xlxd commit : xlxd 2.6.2 / AMBEd 1.5.0
-ARG XLXD_GIT_REF=f13dfaebb5759ae8fdf32ed7adaa29421f67a993
+ARG XLXD_GIT_REF=087b42fc0336ca414f5b5a73c431d8401618c69d
 ## module a YSF client lands on when it doesn't pick one, and the IMRS (Wires-X) default module
 ## upstream 2.6 uses B; YSF lands on G (XLX349's YSF module), IMRS stays on A
 ARG YSF_AUTOLINK_MODULE=G IMRS_DEFAULT_MODULE=A
