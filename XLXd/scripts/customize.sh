@@ -21,8 +21,8 @@ if [ ! -z ${CALLSIGN:-} ]; then
 
 fi
 
-if [ ! -z ${EMAIL:-} ]; then
-  sed -i "s/\(PageOptions\['ContactEmail'\][[:blank:]]*\=[[:blank:]]*\)'\([[:print:]]*\)'/\1\'${EMAIL}\'/g" ${XLXCONFIG} # email address
+if [ -n "${EMAIL:-}" ]; then
+  sed -i "s/\(PageOptions\['ContactEmail'\][[:blank:]]*\=[[:blank:]]*\)'\([[:print:]]*\)'/\1'$(printf '%s' "${EMAIL}" | sed 's/[\/&\\]/\\&/g')'/g" ${XLXCONFIG} # email address
 
 fi
 
@@ -103,7 +103,12 @@ sed -i "s/alt=\"XLX Multiprotocol Gateway Reflector\"/alt=\"${XLXNUM}\"/" ${XLXD
 # set timezone
 ln -snf /usr/share/zoneinfo/${TZ} /etc/localtime && echo ${TZ} > /etc/timezone
 
-sed -i "s/ServerAdmin you@example.com/ServerAdmin ${EMAIL}/g" /etc/apache2/httpd.conf
+## an empty EMAIL would leave a bare "ServerAdmin" line, which Apache refuses to start with:
+## keep Apache's default then; escape the address for sed (& / \)
+if [ -n "${EMAIL:-}" ]; then
+  sed -i "s/ServerAdmin you@example.com/ServerAdmin $(printf '%s' "${EMAIL}" | sed 's/[\/&\\]/\\&/g')/g" /etc/apache2/httpd.conf
+
+fi
 sed -i "s/ServerSignature On/ServerSignature Off/g" /etc/apache2/httpd.conf
 sed -i "s/#ServerName www.example.com:80/ServerName ${URL}:80/g" /etc/apache2/httpd.conf
 sed -i "s/\/var\/www\/localhost\/htdocs/\/var\/www\/xlxd/g" /etc/apache2/httpd.conf

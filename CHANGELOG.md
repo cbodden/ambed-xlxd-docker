@@ -10,6 +10,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+- XLXd: the dashboard no longer fails to start when `EMAIL` is empty or unset - Apache's `ServerAdmin` was
+  left without an address (`AH00526: Syntax error on line 202`); it now keeps Apache's default. An address
+  with `&` or `/` is no longer mangled in `ServerAdmin` or the dashboard's contact address
+
 
 ## [2.7.0] - 2026-12-14
 
