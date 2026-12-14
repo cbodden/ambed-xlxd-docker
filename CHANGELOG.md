@@ -10,6 +10,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- XLXd 2.7.0 (upstream 087b42f, #32). XLXd now takes its settings from `xlxd.ini` (`xlxd /xlxd/xlxd.ini`)
+  instead of command-line arguments and compiled-in values. The image writes `/xlxd/xlxd.ini` at every start
+  from the environment: `XLXNUM`, the container IP and `AMBED` as before, plus new optional `XLXD_*` variables
+  for the YSF / IMRS auto-link modules, YSF / NXDN audio trims, DSCP and ports; `XLXD_CONFIG` uses your own
+  ini instead. Upstream's annotated copy is in the image as `/xlxd/xlxd.ini.dist` (see
+  [XLXd settings](./README.md#xlxd-settings-xlxdini))
+- XLXd: the `YSF_AUTOLINK_MODULE` / `IMRS_DEFAULT_MODULE` build args are gone; the same defaults (`G` / `A`)
+  are now the run-time `XLXD_YSF_AUTOLINK_MODULE` / `XLXD_IMRS_AUTOLINK_MODULE`
+- XLXd 2.7.0's default audio trims differ from 2.6.2: YSF to DMR `10` -> `7` dB and NXDN to DMR `-3` -> `-6` dB
+  (DMR to YSF `-4` and DMR to NXDN `-3` are unchanged). Set `XLXD_YSF_TO_DMR=10` / `XLXD_NXDN_TO_DMR=-3` to
+  keep the old levels
+- XLXd: an `XLXNUM` that isn't `XLX` + 3 letters / digits now stops the container with a message (XLXd 2.7.0
+  refuses to start with it)
+
 
 ## [2.6.2-3] - 2026-11-18
 
