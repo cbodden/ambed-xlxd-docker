@@ -26,7 +26,7 @@ Docker images for the [LX3JL/xlxd](https://github.com/LX3JL/xlxd) XLX multiproto
 
 ### Versions
 - AMBEd: 1.5.0
-- XLXd: 2.6.2
+- XLXd: 2.7.0
 - Dashboard: 2.4.7 (upstream `dashboard1`)
 - NXDNReflector / P25Reflector: 20210912 (G4KLX - frozen, see [NXDN and P25 reflectors](#6-nxdn-and-p25-reflectors))
 - NXDN / P25 / YSF reflector dashboards: ShaYmez Dashboard2 2.0.3
@@ -174,6 +174,27 @@ The YSF / NXDN / P25 peer pages aren't switchable: they read the logs of YSF / N
 
 The dashboard config is regenerated from these variables each time a new container is created, so change the stack instead of editing `config.inc.php`.
 
+#### XLXd settings (`xlxd.ini`)
+
+XLXd 2.7.0 reads its settings - callsign, listen IP, AMBEd host, ports, YSF / IMRS auto-link modules, YSF / NXDN audio trims - from `xlxd.ini`. The image writes `/xlxd/xlxd.ini` at every start: `CALLSIGN` is `XLXNUM`, `LISTEN_IP` the container's IP, `TRANSCODER_HOST` is `AMBED`, and the variables below fill in the rest. Keys you don't set use XLXd's defaults; upstream's annotated file with every key, its range and default is in the image as `/xlxd/xlxd.ini.dist`. XLXd logs a bad value and ignores it.
+
+| Variable | Default | Description |
+| :------- | :------ | :---------- |
+| `XLXD_LISTEN_IP` | container IP | IP XLXd binds to. Only set it if the container has more than one network |
+| `XLXD_YSF_AUTOLINK_MODULE` | `G` | Module a YSF station is linked to when it connects without picking one (upstream uses `B`; DG-ID 10-35 still picks A-Z) |
+| `XLXD_YSF_AUTOLINK_ENABLE` | `1` | `0`: YSF stations stay unlinked until they pick a module with Wires-X |
+| `XLXD_IMRS_AUTOLINK_MODULE` | `A` | Module Yaesu IMRS repeaters link to (upstream uses `B`) |
+| `XLXD_YSF_TO_DMR`, `XLXD_DMR_TO_YSF` | `7`, `-4` | YSF audio level trims in dB (-90 to 90): audio arriving over YSF, audio sent out over YSF |
+| `XLXD_NXDN_TO_DMR`, `XLXD_DMR_TO_NXDN` | `-6`, `-3` | The same for NXDN peers |
+| `XLXD_DSCP_MARKING_ENABLE`, `XLXD_DSCP_VALUE` | `1`, `46` | QoS marking of voice packets |
+| `XLXD_<NAME>_PORT` | standard ports | `[Ports]` keys, e.g. `XLXD_YSF_PORT` - only moves where XLXd listens; leave them alone unless you must |
+| `XLXD_YSF_DEFAULT_NODE_TX_FREQ`, `..._RX_FREQ` | `437000000` | Hz reported to Wires-X for a node that isn't in the YSF node list |
+| `XLXD_CONFIG` | - | Path to your own ini (e.g. mount it at `/config/xlxd.ini`), used as is instead - set `CALLSIGN` and `TRANSCODER_HOST` in it |
+
+The trims only act on DMR / YSF / NXDN audio, which XLXd converts itself without going through AMBEd. XLXd 2.7.0 changed two of their defaults from 2.6.2: YSF to DMR `10` -> `7` and NXDN to DMR `-3` -> `-6`. Set `XLXD_YSF_TO_DMR=10` / `XLXD_NXDN_TO_DMR=-3` to keep the 2.6.2 levels. Upstream's [AUDIO-TUNING.md](https://github.com/LX3JL/xlxd/blob/master/AUDIO-TUNING.md) explains how to tune them.
+
+XLXd re-reads the ini every 3 minutes, so in a mounted `XLXD_CONFIG` file the trims, auto-link modules, DSCP and AMBEd host apply without a restart (`CALLSIGN`, `LISTEN_IP`, ports and file paths still need one).
+
 ### 3. XLXd volumes
 
 | Mount | Purpose |
@@ -214,14 +235,7 @@ Only publish (and forward on the firewall) the ports of the modes you serve; M17
 
 ### 5. Build-time options
 
-These are compiled in, so changing them means building the image with `--build-arg`:
-
-| Build arg | Image | Default | Description |
-| :-------- | :---- | :------ | :---------- |
-| `YSF_AUTOLINK_MODULE` | XLXd | `G` | Module a YSF client is linked to when it doesn't pick one (upstream 2.6 uses `B`; DG-ID 10-35 still picks A-Z) |
-| `IMRS_DEFAULT_MODULE` | XLXd | `A` | Default module for Yaesu IMRS (Wires-X) clients (upstream 2.6 uses `B`) |
-
-AMBEd's settings (AGC, gains, filter) are no longer build-time options - see [AMBEd settings](#ambed-settings-ambedini).
+There are none left. The YSF auto-link module and IMRS module used to be the `YSF_AUTOLINK_MODULE` / `IMRS_DEFAULT_MODULE` build args; since XLXd 2.7.0 they are run-time settings - see [XLXd settings](#xlxd-settings-xlxdini). AMBEd's settings (AGC, gains, filter) aren't build-time options either - see [AMBEd settings](#ambed-settings-ambedini).
 
 ### 6. NXDN and P25 reflectors
 

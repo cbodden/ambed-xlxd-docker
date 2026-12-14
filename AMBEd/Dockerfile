@@ -34,7 +34,7 @@ FROM ubuntu AS build
 
 ARG TARGETARCH
 ARG AMBED_DIR=/ambed AMBED_INST_DIR=/src/ambed
-## LX3JL/xlxd commit : AMBEd 1.5.0 / xlxd 2.6.2
+## LX3JL/xlxd commit : AMBEd 1.5.0 / xlxd 2.7.0
 ARG XLXD_GIT_REF=087b42fc0336ca414f5b5a73c431d8401618c69d
 ARG FTDI_INST_VER=1.4.33 FTDI_INST_DIR=/src/ftdi
 ARG FTDI_INST_ADDRESS=https://ftdichip.com/wp-content/uploads/2025/03

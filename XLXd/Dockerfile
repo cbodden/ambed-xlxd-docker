@@ -11,11 +11,8 @@ ENV MODULES="26"
 ENV XLXD_DIR=/xlxd XLXD_INST_DIR=/src/xlxd XLXD_WEB_DIR=/var/www/xlxd
 ENV XLXCONFIG=/var/www/xlxd/pgs/config.inc.php
 ARG TARGETARCH
-## LX3JL/xlxd commit : xlxd 2.6.2 / AMBEd 1.5.0
+## LX3JL/xlxd commit : xlxd 2.7.0 / AMBEd 1.5.0
 ARG XLXD_GIT_REF=087b42fc0336ca414f5b5a73c431d8401618c69d
-## module a YSF client lands on when it doesn't pick one, and the IMRS (Wires-X) default module
-## upstream 2.6 uses B; YSF lands on G (XLX349's YSF module), IMRS stays on A
-ARG YSF_AUTOLINK_MODULE=G IMRS_DEFAULT_MODULE=A
 ARG S6_OVERLAY_VERSION=3.2.3.2 S6_OVERLAY_INST=/src/S6
 ARG S6_OVERLAY_ADDRESS=https://github.com/just-containers/s6-overlay/releases/download/v
 
@@ -44,21 +41,23 @@ RUN mkdir -p \
 ## pulling repo xlxd
 ADD --keep-git-dir=true https://github.com/LX3JL/xlxd.git#${XLXD_GIT_REF} ${XLXD_INST_DIR}
 
-## sed edits for xlxd config
+## sed edits for xlxd config - xlxd 2.7 moved the run-time settings (callsign, IPs, ports, YSF / IMRS
+## auto-link modules, gains, file paths) to xlxd.ini, written at start by the s6 xlxd service ;
+## main.h keeps the build-time ones. xlxd must stay in the foreground under s6, so the build fails
+## if RUN_AS_DAEMON is still defined
 RUN sed -i "s/\#define\ RUN_AS_DAEMON/\/\/\#define\ RUN_AS_DAEMON/g" ${XLXD_INST_DIR}/src/main.h \
     && sed -i "1!b;s/\(NB_OF_MODULES[[:blank:]]*\)[[:digit:]]*/\1${MODULES}/g" ${XLXD_INST_DIR}/src/main.h \
-    && sed -i "s/^\(#define[[:blank:]]*YSF_AUTOLINK_MODULE[[:blank:]]*\)'[A-Z]'/\1'${YSF_AUTOLINK_MODULE}'/" ${XLXD_INST_DIR}/src/main.h \
-    && sed -i "s/^\(#define[[:blank:]]*IMRS_DEFAULT_MODULE[[:blank:]]*\)'[A-Z]'/\1'${IMRS_DEFAULT_MODULE}'/" ${XLXD_INST_DIR}/src/main.h \
-    && grep -Eq "^#define[[:blank:]]+YSF_AUTOLINK_MODULE[[:blank:]]+'${YSF_AUTOLINK_MODULE}'" ${XLXD_INST_DIR}/src/main.h \
-    && grep -Eq "^#define[[:blank:]]+IMRS_DEFAULT_MODULE[[:blank:]]+'${IMRS_DEFAULT_MODULE}'" ${XLXD_INST_DIR}/src/main.h \
+    && ! grep -Eq "^#define[[:blank:]]+RUN_AS_DAEMON" ${XLXD_INST_DIR}/src/main.h \
     && cp ${XLXD_INST_DIR}/src/main.h ${XLXD_DIR}/main.h.customized \
     && cp ${XLXD_INST_DIR}/src/cysfprotocol.cpp ${XLXD_DIR}/cysfprotocol.cpp.customized
 
-## making xlxd
+## making xlxd - make install drops upstream's sample xlxd.ini in /xlxd ; keep it as xlxd.ini.dist
+## (every key, range and default) since the s6 xlxd service writes the real /xlxd/xlxd.ini at start
 RUN cd ${XLXD_INST_DIR}/src \
     && make clean \
     && make \
-    && make install
+    && make install \
+    && mv ${XLXD_DIR}/xlxd.ini ${XLXD_DIR}/xlxd.ini.dist
 
 ## copying the dashboard (upstream split into dashboard1 classic && dashboard2)
 RUN cp -ivR ${XLXD_INST_DIR}/dashboard1/* ${XLXD_WEB_DIR}/
