@@ -10,10 +10,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+
+## [2.7.0-1] - 2026-12-14
+
 ### Fixed
 - XLXd: the dashboard no longer fails to start when `EMAIL` is empty or unset - Apache's `ServerAdmin` was
   left without an address (`AH00526: Syntax error on line 202`); it now keeps Apache's default. An address
-  with `&` or `/` is no longer mangled in `ServerAdmin` or the dashboard's contact address
+  with `&` or `/` is no longer mangled in `ServerAdmin` or the dashboard's contact address (#35)
 
 
 ## [2.7.0] - 2026-12-14
@@ -166,7 +169,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   optional `UBUNTU_MIRROR` build arg
 
 
-[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0-1...HEAD
+[2.7.0-1]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0...v2.7.0-1
 [2.7.0]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-3...v2.7.0
 [2.6.2-3]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-2...v2.6.2-3
 [2.6.2-2]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-1...v2.6.2-2
