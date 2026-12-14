@@ -10,8 +10,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+
+## [2.7.0] - 2026-12-14
+
 ### Changed
-- XLXd 2.7.0 (upstream 087b42f, #32). XLXd now takes its settings from `xlxd.ini` (`xlxd /xlxd/xlxd.ini`)
+- XLXd 2.7.0 (upstream 087b42f, #32, #33). XLXd now takes its settings from `xlxd.ini` (`xlxd /xlxd/xlxd.ini`)
   instead of command-line arguments and compiled-in values. The image writes `/xlxd/xlxd.ini` at every start
   from the environment: `XLXNUM`, the container IP and `AMBED` as before, plus new optional `XLXD_*` variables
   for the YSF / IMRS auto-link modules, YSF / NXDN audio trims, DSCP and ports; `XLXD_CONFIG` uses your own
@@ -158,7 +161,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   optional `UBUNTU_MIRROR` build arg
 
 
-[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-3...HEAD
+[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-3...v2.7.0
 [2.6.2-3]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-2...v2.6.2-3
 [2.6.2-2]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-1...v2.6.2-2
 [2.6.2-1]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2...v2.6.2-1
