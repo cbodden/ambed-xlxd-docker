@@ -4,7 +4,7 @@
 ## YSFReflector.ini (written there for it) from its shared log volume, mounted read only
 FROM mirror.gcr.io/library/alpine:latest
 
-ARG DASH_GIT_REF=8a9d3b468470b9ab4fad7c244755c03accf331b2
+ARG DASH_GIT_REF=38a4b1b50482d13e567131e73aaec0c598cda7aa
 
 ENV TERM="xterm" LANG="C.UTF-8" LC_ALL="C.UTF-8" TZ="UTC" DASH_KIND="YSF"
 ## runtime settings - see README
