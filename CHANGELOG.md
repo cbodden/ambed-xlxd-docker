@@ -10,6 +10,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- XLXd: `XLXD_DPLUS_PEER_LOGIN_CALLSIGN` (`[DPlus]`) and `XLXD_JSON_ENABLE` / `XLXD_JSON_BIND_IP` / `XLXD_JSON_APIKEY` (`[JSON]`) for the settings XLXd 2.7.1 / 2.7.2 add to `xlxd.ini`
+
+### Changed
+- XLXd: the generated `/xlxd/xlxd.ini` is readable by root only (it can hold the JSON API key)
+
 
 ## [2.7.0-1] - 2026-12-14
 

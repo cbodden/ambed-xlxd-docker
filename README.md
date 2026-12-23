@@ -189,9 +189,15 @@ XLXd 2.7.0 reads its settings - callsign, listen IP, AMBEd host, ports, YSF / IM
 | `XLXD_DSCP_MARKING_ENABLE`, `XLXD_DSCP_VALUE` | `1`, `46` | QoS marking of voice packets |
 | `XLXD_<NAME>_PORT` | standard ports | `[Ports]` keys, e.g. `XLXD_YSF_PORT` - only moves where XLXd listens; leave them alone unless you must |
 | `XLXD_YSF_DEFAULT_NODE_TX_FREQ`, `..._RX_FREQ` | `437000000` | Hz reported to Wires-X for a node that isn't in the YSF node list |
+| `XLXD_DPLUS_PEER_LOGIN_CALLSIGN` | `REF` + reflector number | Callsign XLXd logs in with on REF peer links in `xlxd.interlink` (XLXd 2.7.1+). A REF reflector can refuse traffic unless it is a callsign registered on the D-Star gateway network |
+| `XLXD_JSON_ENABLE` | `0` | `1`: serve the UDP JSON monitor feed on `JSON_PORT` (10001). XLXd 2.7.2+ keeps it off unless this and `XLXD_JSON_APIKEY` are set |
+| `XLXD_JSON_BIND_IP` | `127.0.0.1` | IP the feed binds to. In a container, `0.0.0.0` (or the container IP) is needed for anything outside the container to reach it |
+| `XLXD_JSON_APIKEY` | - | Key (32-256 printable characters, no spaces, `#` or `;`) a monitor must send as `hello <key>` / `ping <key>`; clients without it are ignored. e.g. `openssl rand -hex 32` |
 | `XLXD_CONFIG` | - | Path to your own ini (e.g. mount it at `/config/xlxd.ini`), used as is instead - set `CALLSIGN` and `TRANSCODER_HOST` in it |
 
 The trims only act on DMR / YSF / NXDN audio, which XLXd converts itself without going through AMBEd. XLXd 2.7.0 changed two of their defaults from 2.6.2: YSF to DMR `10` -> `7` and NXDN to DMR `-3` -> `-6`. Set `XLXD_YSF_TO_DMR=10` / `XLXD_NXDN_TO_DMR=-3` to keep the 2.6.2 levels. Upstream's [AUDIO-TUNING.md](https://github.com/LX3JL/xlxd/blob/master/AUDIO-TUNING.md) explains how to tune them.
+
+Since XLXd 2.7.2 the JSON monitor feed on UDP 10001 is off by default and only answers clients that send the key, so public XLX monitors that poll it without a key get no data. The bundled dashboard reads the XML file and doesn't need it. `/xlxd/xlxd.ini` is written readable by root only, since it can hold the key.
 
 XLXd re-reads the ini every 3 minutes, so in a mounted `XLXD_CONFIG` file the trims, auto-link modules, DSCP and AMBEd host apply without a restart (`CALLSIGN`, `LISTEN_IP`, ports and file paths still need one).
 
@@ -212,7 +218,7 @@ Keep `callinghome.php` in `/config` once the reflector has called home: it holds
 | 80 | TCP | Dashboard |
 | 8080 | TCP | RepNet (optional) |
 | 8880 | UDP | DMR+ DMO mode |
-| 10001 | UDP | JSON interface |
+| 10001 | UDP | JSON monitor feed (XLXd 2.7.2+: only with `XLXD_JSON_ENABLE` + `XLXD_JSON_APIKEY`) |
 | 10002 | UDP | XLX interlink |
 | 12345-12346 | UDP | Icom Terminal |
 | 17000 | UDP | M17 |
