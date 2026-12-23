@@ -4,7 +4,7 @@
 ## ini from its shared log volume (P25_LOG_FILE=on on the reflector), mounted read only
 FROM mirror.gcr.io/library/alpine:latest
 
-ARG DASH_GIT_REF=fd30c16833f855632110942518429586c811b25d
+ARG DASH_GIT_REF=c2b66041f3ab6fa49a56258d222bf089cf72c090
 
 ENV TERM="xterm" LANG="C.UTF-8" LC_ALL="C.UTF-8" TZ="UTC" DASH_KIND="P25"
 ## runtime settings - see README

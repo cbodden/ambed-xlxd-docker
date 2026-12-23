@@ -10,6 +10,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- `nxdndashboard` / `p25dashboard`: ShaYmez NXDN / P25 Reflector-Dashboard2 2.0.3 -> 2.0.4 (`3017cad` #39, `c2b6604` #40): bad log stamps are rejected instead of hiding the live transmission, setup text stays plain text, the On air counter ticks once a second, and logs are read as UTC unless `LOG_TIMEZONE` is set (these images already parsed them as UTC)
+
+### Fixed
+- README versions list: XLXd 2.7.2 (still said 2.7.0)
+
 
 ## [2.7.2] - 2026-12-23
 
