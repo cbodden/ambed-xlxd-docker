@@ -68,7 +68,9 @@ touch ${PIDFILE}
 ##   otherwise /xlxd/xlxd.ini is written here at every start :
 ##     [Reflector] CALLSIGN = XLXNUM, LISTEN_IP = XLXD_LISTEN_IP (default the container's IP), TRANSCODER_HOST = AMBED
 ##     [YSF] AUTOLINK_MODULE = XLXD_YSF_AUTOLINK_MODULE (default G), [IMRS] AUTOLINK_MODULE = XLXD_IMRS_AUTOLINK_MODULE (default A)
-##     every other key: XLXD_<KEY> ([Network], [Ports], [Gain]) or XLXD_YSF_<KEY> ([YSF]), ex: XLXD_YSF_TO_DMR=7
+##     every other key: XLXD_<KEY> ([Network], [Ports], [Gain]), XLXD_YSF_<KEY> ([YSF]), XLXD_DPLUS_<KEY> ([DPlus])
+##     or XLXD_JSON_<KEY> ([JSON]), ex: XLXD_YSF_TO_DMR=7, XLXD_JSON_ENABLE=1
+##   the file is root-only (it can hold XLXD_JSON_APIKEY)
 ##   a key left out uses xlxd's default, see /xlxd/xlxd.ini.dist ; bad values are logged and ignored by xlxd
 ## xlxd re-reads the ini every 3 minutes ; [Reflector] CALLSIGN / LISTEN_IP, [Ports] and [Files] need a restart
 if [ -n "${XLXD_CONFIG:-}" ]; then
@@ -81,6 +83,8 @@ if [ -n "${XLXD_CONFIG:-}" ]; then
 fi
 
 INI=${XLXD_DIR}/xlxd.ini
+rm -f ${INI}
+umask 077
 [ -z "${IP}" ] && echo "xlxd: WARNING no container IP found - xlxd listens on 0.0.0.0 - set XLXD_LISTEN_IP"
 ini_keys() { # <env prefix> <KEY ...> : KEY=value for every set <prefix><KEY>, newlines stripped
   PREFIX=$1; shift
@@ -99,6 +103,8 @@ ini_keys() { # <env prefix> <KEY ...> : KEY=value for every set <prefix><KEY>, n
   echo "TRANSCODER_HOST=${AMBED}"
   echo "[Network]"
   ini_keys XLXD_ DSCP_MARKING_ENABLE DSCP_VALUE
+  echo "[DPlus]"
+  ini_keys XLXD_DPLUS_ PEER_LOGIN_CALLSIGN
   echo "[Ports]"
   ini_keys XLXD_ DEXTRA_PORT DPLUS_PORT DCS_PORT XLX_PORT DMRPLUS_PORT DMRMMDVM_PORT YSF_PORT IMRS_PORT M17_PORT \
                  G3_PRESENCE_PORT G3_CONFIG_PORT G3_DV_PORT JSON_PORT TRANSCODER_PORT
@@ -107,9 +113,12 @@ ini_keys() { # <env prefix> <KEY ...> : KEY=value for every set <prefix><KEY>, n
   ini_keys XLXD_YSF_ AUTOLINK_ENABLE DEFAULT_NODE_TX_FREQ DEFAULT_NODE_RX_FREQ
   echo "[IMRS]"
   echo "AUTOLINK_MODULE=$( printf '%s' "${XLXD_IMRS_AUTOLINK_MODULE:-A}" | tr -d '\r\n' )"
+  echo "[JSON]"
+  ini_keys XLXD_JSON_ ENABLE BIND_IP APIKEY
   echo "[Gain]"
   ini_keys XLXD_ YSF_TO_DMR DMR_TO_YSF NXDN_TO_DMR DMR_TO_NXDN
 } > ${INI}
+umask 022
 
 # start xlxd in the foreground
 exec /xlxd/xlxd ${INI}

@@ -76,7 +76,7 @@ services:
       - 80:80/tcp             # dashboard
       - 8080:8080/tcp         # repnet
       - 8880:8880/udp         # dmr+ dmo
-      - 10001:10001/udp       # json interface
+      # - 10001:10001/udp     # json monitor feed - off since xlxd 2.7.2, publish only with XLXD_JSON_ENABLE + XLXD_JSON_APIKEY
       - 10002:10002/udp       # xlx interlink
       - 12345-12346:12345-12346/udp # icom terminal
       - 17000:17000/udp       # m17
