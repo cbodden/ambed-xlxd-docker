@@ -12,7 +12,7 @@ ENV XLXD_DIR=/xlxd XLXD_INST_DIR=/src/xlxd XLXD_WEB_DIR=/var/www/xlxd
 ENV XLXCONFIG=/var/www/xlxd/pgs/config.inc.php
 ARG TARGETARCH
 ## LX3JL/xlxd commit : xlxd 2.7.0 / AMBEd 1.5.0
-ARG XLXD_GIT_REF=087b42fc0336ca414f5b5a73c431d8401618c69d
+ARG XLXD_GIT_REF=5428e412f15df6c4a3d6504069d94526f66ccd42
 ARG S6_OVERLAY_VERSION=3.2.3.2 S6_OVERLAY_INST=/src/S6
 ARG S6_OVERLAY_ADDRESS=https://github.com/just-containers/s6-overlay/releases/download/v
 
