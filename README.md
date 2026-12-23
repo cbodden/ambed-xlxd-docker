@@ -197,7 +197,7 @@ XLXd 2.7.0 reads its settings - callsign, listen IP, AMBEd host, ports, YSF / IM
 
 The trims only act on DMR / YSF / NXDN audio, which XLXd converts itself without going through AMBEd. XLXd 2.7.0 changed two of their defaults from 2.6.2: YSF to DMR `10` -> `7` and NXDN to DMR `-3` -> `-6`. Set `XLXD_YSF_TO_DMR=10` / `XLXD_NXDN_TO_DMR=-3` to keep the 2.6.2 levels. Upstream's [AUDIO-TUNING.md](https://github.com/LX3JL/xlxd/blob/master/AUDIO-TUNING.md) explains how to tune them.
 
-Since XLXd 2.7.2 the JSON monitor feed on UDP 10001 is off by default and only answers clients that send the key, so public XLX monitors that poll it without a key get no data. The bundled dashboard reads the XML file and doesn't need it. `/xlxd/xlxd.ini` is written readable by root only, since it can hold the key.
+Since XLXd 2.7.2 the JSON monitor feed on UDP 10001 is off by default and only answers clients that send the key, so public XLX monitors that poll it without a key get no data. The bundled dashboard reads the XML file and doesn't need it. The example compose file leaves 10001 unpublished; uncomment it (and set `XLXD_JSON_BIND_IP=0.0.0.0`) only for a monitor of your own that has the key. `/xlxd/xlxd.ini` is written readable by root only, since it can hold the key.
 
 XLXd re-reads the ini every 3 minutes, so in a mounted `XLXD_CONFIG` file the trims, auto-link modules, DSCP and AMBEd host apply without a restart (`CALLSIGN`, `LISTEN_IP`, ports and file paths still need one).
 

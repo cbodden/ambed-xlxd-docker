@@ -15,6 +15,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 - XLXd: the generated `/xlxd/xlxd.ini` is readable by root only (it can hold the JSON API key)
+- Example compose: UDP 10001 (JSON monitor feed) is no longer published - xlxd 2.7.2 turns the feed off by default
 
 
 ## [2.7.0-1] - 2026-12-14
