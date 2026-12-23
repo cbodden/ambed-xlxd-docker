@@ -26,10 +26,11 @@ Docker images for the [LX3JL/xlxd](https://github.com/LX3JL/xlxd) XLX multiproto
 
 ### Versions
 - AMBEd: 1.5.0
-- XLXd: 2.7.0
+- XLXd: 2.7.2
 - Dashboard: 2.4.7 (upstream `dashboard1`)
 - NXDNReflector / P25Reflector: 20210912 (G4KLX - frozen, see [NXDN and P25 reflectors](#6-nxdn-and-p25-reflectors))
-- NXDN / P25 / YSF reflector dashboards: ShaYmez Dashboard2 2.0.3
+- NXDN / P25 reflector dashboards: ShaYmez Dashboard2 2.0.4
+- YSF reflector dashboard (`ysfdashboard2`): ShaYmez Dashboard2 2.0.3 (not tracked by the upstream check, bumped by hand)
 - YSFReflector + classic dashboard: IU5JAE pYSFReflector3 20260414 (see [YSF reflector](#8-ysf-reflector-and-dashboard))
 - FTDI D2XX: 1.4.33
 - S6 Overlay: 3.2.3.2
