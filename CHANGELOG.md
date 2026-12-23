@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+
+## [2.7.2] - 2026-12-23
+
 ### Added
 - XLXd: `XLXD_DPLUS_PEER_LOGIN_CALLSIGN` (`[DPlus]`) and `XLXD_JSON_ENABLE` / `XLXD_JSON_BIND_IP` / `XLXD_JSON_APIKEY` (`[JSON]`) for the settings XLXd 2.7.1 / 2.7.2 add to `xlxd.ini`
 
@@ -177,7 +180,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   optional `UBUNTU_MIRROR` build arg
 
 
-[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0-1...HEAD
+[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.2...HEAD
+[2.7.2]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0-1...v2.7.2
 [2.7.0-1]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0...v2.7.0-1
 [2.7.0]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-3...v2.7.0
 [2.6.2-3]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-2...v2.6.2-3
