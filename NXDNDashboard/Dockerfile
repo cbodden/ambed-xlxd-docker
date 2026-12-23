@@ -4,7 +4,7 @@
 ## ini from its shared log volume (NXDN_LOG_FILE=on on the reflector), mounted read only
 FROM mirror.gcr.io/library/alpine:latest
 
-ARG DASH_GIT_REF=10168c2ff852d08d2897e81a4d24eb38ec3e23f5
+ARG DASH_GIT_REF=3017cad5ba18502df4b1e19c35494287702f5e1a
 
 ENV TERM="xterm" LANG="C.UTF-8" LC_ALL="C.UTF-8" TZ="UTC" DASH_KIND="NXDN"
 ## runtime settings - see README
