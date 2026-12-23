@@ -20,7 +20,7 @@
 ##   DRY_RUN              true = print the reports && the pin diffs only, touch nothing
 ##   PINNED_OVERRIDE      optional xlxd sha to pretend is pinned (testing)
 ##   S6_PINNED_OVERRIDE   optional s6-overlay version to pretend is pinned (testing)
-##   PIN_OVERRIDE_<name>  optional sha to pretend is pinned for a GIT_PINS entry, e.g. PIN_OVERRIDE_ysfdashboard2 (testing)
+##   PIN_OVERRIDE_<name>  optional sha to pretend is pinned for a GIT_PINS entry, e.g. PIN_OVERRIDE_nxdndashboard2 (testing)
 
 set -euo pipefail
 
@@ -269,11 +269,12 @@ EOF
 ##   what to try on 005 before merging
 ## not here : NXDN_GIT_REF / P25_GIT_REF - G4KLX deleted both reflectors from NXDNClients / P25Clients in Feb 2023,
 ## the pins are the last commits that had them, so upstream has nothing newer to offer
+## not here either : ysfdashboard2 - retired on 005 (YSF 31349 is xlxd's own YSF port), DASH_GIT_REF in
+## YSFDashboard2/Dockerfile stays where it is && is bumped by hand if the image is ever used again
 GIT_PINS=(
   "pysfreflector3|iu5jae/pYSFReflector3|PYSF_GIT_REF|YSFReflector/Dockerfile YSFDashboard/Dockerfile||YSFReflector deny.db home.db ACL_rules.txt pysfreflector.ini dashboard/|a YSFS poll on the public port answers, xlxd's YSF peer connects, a hotspot links + transmits, the classic dashboard (if used) still loads"
   "nxdndashboard2|ShaYmez/NXDNReflector-Dashboard2|DASH_GIT_REF|NXDNDashboard/Dockerfile||include/seo.php include/functions.php include/tools.php setup.php index.php api/|the NXDN dashboard page + api load, linked list and last heard show the right local times"
   "p25dashboard2|ShaYmez/P25Reflector-Dashboard2|DASH_GIT_REF|P25Dashboard/Dockerfile||include/seo.php include/functions.php include/tools.php setup.php index.php api/|the P25 dashboard page + api load, linked list and last heard show the right local times"
-  "ysfdashboard2|ShaYmez/YSFReflector-Dashboard2|DASH_GIT_REF|YSFDashboard2/Dockerfile||include/seo.php include/functions.php include/tools.php setup.php index.php api/|the YSF dashboard page + api load, ID / name from YSFReflector.ini, linked list and last heard show the right local times"
 )
 
 ## check_git_pin <one GIT_PINS line>
