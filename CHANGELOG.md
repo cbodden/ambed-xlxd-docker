@@ -14,6 +14,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - XLXd: `XLXD_DPLUS_PEER_LOGIN_CALLSIGN` (`[DPlus]`) and `XLXD_JSON_ENABLE` / `XLXD_JSON_BIND_IP` / `XLXD_JSON_APIKEY` (`[JSON]`) for the settings XLXd 2.7.1 / 2.7.2 add to `xlxd.ini`
 
 ### Changed
+- XLXd 2.7.0 -> 2.7.2 (LX3JL/xlxd `5428e41`, #37; AMBEd unchanged at 1.5.0): REF (DPlus) peering with a registered login callsign and module filtering, the MMDVM close packet (`RPTCL`) is recognised, AMBEd on the same machine works with `LISTEN_IP=0.0.0.0`, and the UDP JSON monitor feed (10001) is opt-in and needs an API key - monitors without the key get nothing
 - XLXd: the generated `/xlxd/xlxd.ini` is readable by root only (it can hold the JSON API key)
 - Example compose: UDP 10001 (JSON monitor feed) is no longer published - xlxd 2.7.2 turns the feed off by default
 
