@@ -2,7 +2,8 @@
 ## compares what the Dockerfiles pin against upstream && opens a PR into testing that bumps the pin
 ##   LX3JL/xlxd master          vs  XLXD_GIT_REF        in AMBEd/Dockerfile && XLXd/Dockerfile
 ##   s6-overlay latest release  vs  S6_OVERLAY_VERSION  in AMBEd/Dockerfile && XLXd/Dockerfile
-##   pYSFReflector3 && the Dashboard2 repos' default branch  vs  PYSF_GIT_REF / DASH_GIT_REF (see GIT_PINS below)
+##   pYSFReflector3, the Dashboard2 repos && DVReflectors' default branch  vs  PYSF_GIT_REF / DASH_GIT_REF /
+##   NXDN_GIT_REF / P25_GIT_REF (see GIT_PINS below)
 ##
 ## one branch per upstream version (upstream/<name>-<version>):
 ##   same version next week   -> the open PR's description is refreshed
@@ -267,14 +268,14 @@ EOF
 ##   scope : only changes under these paths count ("" = the whole repo) |
 ##   watch : changed files to flag - our Dockerfiles patch or depend on them |
 ##   what to try on 005 before merging
-## not here : NXDN_GIT_REF / P25_GIT_REF - G4KLX deleted both reflectors from NXDNClients / P25Clients in Feb 2023,
-## the pins are the last commits that had them, so upstream has nothing newer to offer
 ## not here either : ysfdashboard2 - retired on 005 (YSF 31349 is xlxd's own YSF port), DASH_GIT_REF in
 ## YSFDashboard2/Dockerfile stays where it is && is bumped by hand if the image is ever used again
 GIT_PINS=(
   "pysfreflector3|iu5jae/pYSFReflector3|PYSF_GIT_REF|YSFReflector/Dockerfile YSFDashboard/Dockerfile||YSFReflector deny.db home.db ACL_rules.txt pysfreflector.ini dashboard/|a YSFS poll on the public port answers, xlxd's YSF peer connects, a hotspot links + transmits, the classic dashboard (if used) still loads"
   "nxdndashboard2|ShaYmez/NXDNReflector-Dashboard2|DASH_GIT_REF|NXDNDashboard/Dockerfile||include/seo.php include/functions.php include/tools.php setup.php index.php api/|the NXDN dashboard page + api load, linked list and last heard show the right local times"
   "p25dashboard2|ShaYmez/P25Reflector-Dashboard2|DASH_GIT_REF|P25Dashboard/Dockerfile||include/seo.php include/functions.php include/tools.php setup.php index.php api/|the P25 dashboard page + api load, linked list and last heard show the right local times"
+  "nxdnreflector|nostar/DVReflectors|NXDN_GIT_REF|NXDNReflector/Dockerfile|NXDNReflector/|NXDNReflector/Makefile NXDNReflector/NXDN.csv|xlxd's NX31349 peer connects on module H, an NXDN hotspot links + transmits, the NXDN dashboard shows it"
+  "p25reflector|nostar/DVReflectors|P25_GIT_REF|P25Reflector/Dockerfile|P25Reflector/|P25Reflector/Makefile P25Reflector/DMRIds.dat|xlxd's P2531349 peer connects on module I, a P25 hotspot links + transmits (pi-star-006), the P25 dashboard shows it"
 )
 
 ## check_git_pin <one GIT_PINS line>

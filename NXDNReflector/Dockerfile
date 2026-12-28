@@ -1,14 +1,15 @@
 # syntax=mirror.gcr.io/docker/dockerfile:1-labs
 ## nxdnreflector
-## G4KLX's NXDNReflector - removed from g4klx/NXDNClients in Feb 2023 (486106a), so this builds the
-## last commit that still had it. The code is frozen upstream; nothing to track.
+## G4KLX's NXDNReflector, from nostar/DVReflectors - G4KLX removed it from g4klx/NXDNClients in
+## Feb 2023 (486106a); DVReflectors carries on from that last commit (version 20210912) with fixes
+## (Log.cpp buffer 501 -> 540, PR #16). The weekly upstream check tracks NXDN_GIT_REF.
 FROM mirror.gcr.io/library/alpine:latest AS build
 
-ARG NXDN_GIT_REF=3bc2a1415b1a4454abd8622e59631bbe781fefc7
+ARG NXDN_GIT_REF=8b10868da61bbf89304f56495076ddfd733ef672
 
 RUN apk add --no-cache build-base linux-headers
 
-ADD https://github.com/g4klx/NXDNClients.git#${NXDN_GIT_REF} /src
+ADD https://github.com/nostar/DVReflectors.git#${NXDN_GIT_REF} /src
 
 ## the 2021 code predates newer gcc no longer pulling <cstdint> in transitively
 RUN cd /src/NXDNReflector \

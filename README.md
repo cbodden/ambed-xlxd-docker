@@ -28,7 +28,7 @@ Docker images for the [LX3JL/xlxd](https://github.com/LX3JL/xlxd) XLX multiproto
 - AMBEd: 1.5.0
 - XLXd: 2.7.2
 - Dashboard: 2.4.7 (upstream `dashboard1`)
-- NXDNReflector / P25Reflector: 20210912 (G4KLX - frozen, see [NXDN and P25 reflectors](#6-nxdn-and-p25-reflectors))
+- NXDNReflector / P25Reflector: 20210912 (G4KLX's, from [nostar/DVReflectors](https://github.com/nostar/DVReflectors) `8b10868` - see [NXDN and P25 reflectors](#6-nxdn-and-p25-reflectors))
 - NXDN / P25 reflector dashboards: ShaYmez Dashboard2 2.0.4
 - YSF reflector dashboard (`ysfdashboard2`): ShaYmez Dashboard2 2.0.3 (not tracked by the upstream check, bumped by hand)
 - YSFReflector + classic dashboard: IU5JAE pYSFReflector3 20260414 (see [YSF reflector](#8-ysf-reflector-and-dashboard))
@@ -250,7 +250,7 @@ XLXd 2.6.x can't take NXDN or P25 radios directly - it only peers with NXDN / P2
 
 - **NXDN** uses the same AMBE+2 codec as DMR / YSF - no transcoding.
 - **P25** uses IMBE: AMBEd does it in software, plus 2 DVSI channels per P25 <-> DMR / D-Star stream, shared with the other transcoding.
-- **Frozen upstream:** G4KLX removed both reflectors from NXDNClients / P25Clients in Feb 2023. The images build the last commit that had them (version 20210912, `NXDN_GIT_REF` / `P25_GIT_REF`), so there's nothing for the upstream check to track.
+- **Source:** G4KLX removed both reflectors from NXDNClients / P25Clients in Feb 2023. The images build them from [nostar/DVReflectors](https://github.com/nostar/DVReflectors), which carries on from that last commit (still version 20210912) with fixes - so far a log buffer overflow fix (`Log.cpp` 501 -> 540 bytes, PR #16). Pinned by `NXDN_GIT_REF` / `P25_GIT_REF`; the weekly upstream check proposes bumps.
 
 Switch each one on with a single variable (see [`docker-compose-ambed_xlxd.yml`](./docker-compose-ambed_xlxd.yml)): `NXDN_REFLECTOR=1` / `P25_REFLECTOR=1` sets the service's `scale` (0 = no container) **and** the xlxd peer's `*_PEER_ENABLED`, so turning a reflector off also stops xlxd trying to reach it. xlxd reaches the reflector by service name on the stack's network, so only the reflector's own port needs publishing / forwarding for outside users.
 
@@ -399,8 +399,9 @@ A second workflow, [`upstream-check.yml`](./.github/workflows/upstream-check.yml
 - the latest s6-overlay release vs `S6_OVERLAY_VERSION` (same two Dockerfiles)
 - iu5jae/pYSFReflector3 vs `PYSF_GIT_REF` (`YSFReflector/Dockerfile`, `YSFDashboard/Dockerfile`)
 - ShaYmez NXDN / P25 / YSF Reflector-Dashboard2 vs `DASH_GIT_REF` (`NXDNDashboard/`, `P25Dashboard/`, `YSFDashboard2/Dockerfile`)
+- nostar/DVReflectors vs `NXDN_GIT_REF` / `P25_GIT_REF` (`NXDNReflector/Dockerfile`, `P25Reflector/Dockerfile`) - only changes under that reflector's own directory count
 
-The NXDN / P25 reflector pins aren't checked - G4KLX deleted both reflectors upstream (see [NXDN and P25 reflectors](#6-nxdn-and-p25-reflectors)). The reflector / dashboard entries are the `GIT_PINS` list in [`upstream-check.sh`](./.github/scripts/upstream-check.sh). When one has moved it opens a PR into `testing` from `upstream/<name>-<version>` that bumps the pin in every Dockerfile that has it. The description has the version change, a compare link / CHANGELOG / recent commits, the changed files (bold where the Dockerfile patches or depends on them), and the checklist with what to try on 005; a docker images build runs on the branch as a check (it publishes no tags). A newer version closes the older PR as superseded, and closing a PR without merging stops that version being proposed again. Nothing merges or deploys on its own. It needs "Allow GitHub Actions to create and approve pull requests" on in the repository settings. Run it by hand from the Actions tab (`dry_run` reports only), or locally:
+The reflector / dashboard entries are the `GIT_PINS` list in [`upstream-check.sh`](./.github/scripts/upstream-check.sh). When one has moved it opens a PR into `testing` from `upstream/<name>-<version>` that bumps the pin in every Dockerfile that has it. The description has the version change, a compare link / CHANGELOG / recent commits, the changed files (bold where the Dockerfile patches or depends on them), and the checklist with what to try on 005; a docker images build runs on the branch as a check (it publishes no tags). A newer version closes the older PR as superseded, and closing a PR without merging stops that version being proposed again. Nothing merges or deploys on its own. It needs "Allow GitHub Actions to create and approve pull requests" on in the repository settings. Run it by hand from the Actions tab (`dry_run` reports only), or locally:
 
 ```
 DRY_RUN=true REPO=cbodden/ambed-xlxd-docker bash .github/scripts/upstream-check.sh

@@ -1,14 +1,15 @@
 # syntax=mirror.gcr.io/docker/dockerfile:1-labs
 ## p25reflector
-## G4KLX's P25Reflector - removed from g4klx/P25Clients in Feb 2023 (aa9ded6), so this builds the
-## last commit that still had it. The code is frozen upstream; nothing to track.
+## G4KLX's P25Reflector, from nostar/DVReflectors - G4KLX removed it from g4klx/P25Clients in
+## Feb 2023 (aa9ded6); DVReflectors carries on from that last commit (version 20210912) with fixes
+## (Log.cpp buffer 501 -> 540, PR #16). The weekly upstream check tracks P25_GIT_REF.
 FROM mirror.gcr.io/library/alpine:latest AS build
 
-ARG P25_GIT_REF=a842b8d94ffa030a6269bf2e66c6a205e8281221
+ARG P25_GIT_REF=8b10868da61bbf89304f56495076ddfd733ef672
 
 RUN apk add --no-cache build-base linux-headers
 
-ADD https://github.com/g4klx/P25Clients.git#${P25_GIT_REF} /src
+ADD https://github.com/nostar/DVReflectors.git#${P25_GIT_REF} /src
 
 ## the 2021 code predates newer gcc no longer pulling <cstdint> in transitively
 RUN cd /src/P25Reflector \
