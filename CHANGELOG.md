@@ -11,6 +11,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- `nxdnreflector` / `p25reflector`: built from [nostar/DVReflectors](https://github.com/nostar/DVReflectors) `8b10868` instead of the last g4klx NXDNClients / P25Clients commits that had the reflectors - same G4KLX code (version 20210912) plus the `Log.cpp` buffer fix (501 -> 540 bytes, DVReflectors #16): a log line over ~473 characters overflowed the buffer
+- upstream check: tracks DVReflectors for `NXDN_GIT_REF` / `P25_GIT_REF` (only changes under each reflector's own directory open a PR)
 - `nxdndashboard` / `p25dashboard`: ShaYmez NXDN / P25 Reflector-Dashboard2 2.0.3 -> 2.0.4 (`3017cad` #39, `c2b6604` #40): bad log stamps are rejected instead of hiding the live transmission, setup text stays plain text, the On air counter ticks once a second, and logs are read as UTC unless `LOG_TIMEZONE` is set (these images already parsed them as UTC)
 
 ### Fixed
