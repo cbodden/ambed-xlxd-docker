@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+
+## [2.7.2-1] - 2026-12-28
+
 ### Changed
 - `nxdnreflector` / `p25reflector`: built from [nostar/DVReflectors](https://github.com/nostar/DVReflectors) `8b10868` instead of the last g4klx NXDNClients / P25Clients commits that had the reflectors - same G4KLX code (version 20210912) plus the `Log.cpp` buffer fix (501 -> 540 bytes, DVReflectors #16): a log line over ~473 characters overflowed the buffer
 - upstream check: tracks DVReflectors for `NXDN_GIT_REF` / `P25_GIT_REF` (only changes under each reflector's own directory open a PR)
@@ -188,7 +191,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   optional `UBUNTU_MIRROR` build arg
 
 
-[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.2...HEAD
+[Unreleased]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.2-1...HEAD
+[2.7.2-1]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.2...v2.7.2-1
 [2.7.2]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0-1...v2.7.2
 [2.7.0-1]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.7.0...v2.7.0-1
 [2.7.0]: https://github.com/cbodden/ambed-xlxd-docker/compare/v2.6.2-3...v2.7.0
